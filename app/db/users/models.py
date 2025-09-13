@@ -26,7 +26,7 @@ class User(Base):
     last_name: Mapped[Optional[str]] = mapped_column(String(20), nullable=True, default=None)
     bio: Mapped[Optional[str]] = mapped_column(Text(), nullable=True, default=None)
     role: Mapped[Role] = mapped_column(default=Role.user)
-    teams: Mapped[List["Team"]] = relationship(secondary=RoleUserByTeam.__table__, back_populates="users", lazy="selectin")
+    teams: Mapped[List["Team"]] = relationship(secondary=RoleUserByTeam.__tablename__, back_populates="users", lazy="selectin")
 
     def __init__(self,*args,**kwargs):
         self.id = uuid4().hex
