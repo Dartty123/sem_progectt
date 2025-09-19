@@ -47,7 +47,7 @@ async def add_member_by_team(user_id: str, user_by_team_model: UserByTeamModel, 
     if not user:
         return False
     
-    role_user_by_team.team = RoleUserByTeam(
+    role_user_by_team = RoleUserByTeam(
         team_id=user_by_team_model.team_id,
         user_id=user_by_team_model.member_id
     )
